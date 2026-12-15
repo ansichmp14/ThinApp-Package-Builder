@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<SystemInformation>
+  <unLocPassword></unLocPassword>
+  <Domain>caseys</Domain>
+  <HorizonDeploy>True</HorizonDeploy>
+  <ProjectFileNameLength>43</ProjectFileNameLength>
+  <Documents>
+    <!--<Document FileName="Install-[%AppName%].docx" ParentDir="Documentation">TemplaleName.docx</Document>-->
+  </Documents>
+  <!--Sets Client Network Access-->
+  <ClientSettings>
+    <Client Name="">
+      <AD_Settings>
+        <DomainName></DomainName>
+        <DefaultOU></DefaultOU>
+        <DefaultRootOU></DefaultRootOU>
+        <ServiceUser></ServiceUser>
+        <ServicePassword>Place Encrypted Password</ServicePassword>
+      </AD_Settings>
+    </Client>
+  </ClientSettings>
+  <!--Sets parent directory structure for packages-->
+  <PkgDirStructure>
+    <Option ID="1" SubDirID="1">[VendorName]</Option>
+    <Option ID="1" SubDirID="2">[AppName]</Option>
+    <Option ID="1" SubDirID="3">[AppVersion]</Option>
+  </PkgDirStructure>
+  <!--VMware-Host Shared Folders (Workstation) Entries-->
+  <!--<Mode Name="LOCAL">
+    <ServerName>VMWARE-HOST</ServerName>
+    <Shares>
+      <Share Name="GTBTools">Shared Folders\Packaging\_Tools\</Share>
+      <Share Name="Projects">Shared Folders\Packaging\Projects\</Share>
+      <Share Name="VendorMedia">Shared Folders\Packaging\VendorMedia\</Share>
+      <Share Name="QA_Packages">Shared Folders\Packaging\QA_Packages\</Share>
+      <Share Name="QA_Horizon">Shared Folders\Packaging\QA_Horizon\</Share>
+      <Share Name="Prod_Packages">Shared Folders\Packaging\Prod_Packages\</Share>
+      <Share Name="DevProd_Packages">Shared Folders\Packaging\DevProd_Packages\</Share>
+      <Share Name="VendorMediaDropOff">Shared Folders\Packaging\VendorMediaDropOff\</Share>
+    </Shares>
+  </Mode>-->
+  <!--Local Entries-->
+  <Mode Name="LOCAL">
+    <ServerName>LOCALHOST</ServerName>
+    <Shares>
+      <Share Name="GTBTools">Packaging\_Tools\</Share>
+      <Share Name="Projects">Packaging\Projects\</Share>
+      <Share Name="VendorMedia">Packaging\VendorMedia\</Share>
+      <Share Name="QA_Packages">Packaging\QA_Packages\</Share>
+      <Share Name="QA_Horizon">Packaging\QA_Horizon\</Share>
+      <Share Name="Prod_Packages">Packaging\Prod_Packages\</Share>
+      <Share Name="DevProd_Packages">Packaging\DevProd_Packages\</Share>
+      <Share Name="VendorMediaDropOff">Packaging\VendorMediaDropOff\</Share>
+    </Shares>
+  </Mode>
+  <!--Development Entries-->
+    <Mode Name="DEV">
+      <ServerName>VIFileSvrPAn01</ServerName>
+      <Shares>
+        <Share Name="GTBTools">EUC_Tools\</Share>
+        <Share Name="Projects">Packaging\_Dev\Projects\</Share>
+        <Share Name="VendorMedia">Packaging\_Dev\VendorMedia\</Share>
+        <Share Name="QA_Packages">Packaging\_Dev\QA_Packages\</Share>
+        <!--<Share Name="QA_Horizon">Packaging\_Dev\QA_Horizon\</Share>-->
+        <Share Name="Prod_Packages">Packaging\_Dev\Prod_Packages\</Share>
+        <Share Name="DevProd_Packages">Packaging\_Dev\DevProd_Packages\</Share>
+        <Share Name="VendorMediaDropOff">Packaging\_Dev\VendorMediaDropOff\</Share>
+      </Shares>
+    </Mode>
+  <!--Production Entries-->
+  <Mode Name="PROD">
+    <ServerName>VIFileSvrPAn01</ServerName>
+    <!--Local Shares-->
+    <Shares>
+      <Share Name="GTBTools">EUC_Tools\</Share>
+      <Share Name="Projects">Packaging\Projects\</Share>
+      <Share Name="VendorMedia">Packaging\VendorMedia\</Share>
+      <Share Name="QA_Packages">Packaging\QA_Packages\</Share>
+      <Share Name="QA_Horizon">Packaging\QA_Horizon\</Share>
+      <Share Name="Prod_Packages">Packaging\Prod_Packages\</Share>
+      <Share Name="DevProd_Packages">Packaging\DevProd_Packages\</Share>
+      <Share Name="VendorMediaDropOff">Packaging\VendorMediaDrop-Off\</Share>
+    </Shares>
+  </Mode>
+  <!--SubDirectories for Project-->
+  <Directories>
+    <Directory ParentDir="WorkSpace">_Archive</Directory>
+    <Directory ParentDir="WorkSpace">Source</Directory>
+    <Directory ParentDir="WorkSpace">Capture</Directory>
+    <Directory ParentDir="WorkSpace">Logs</Directory>
+    <Directory ParentDir="WorkSpace">Scripts</Directory>
+    <Directory ParentDir="Documentation">InstallVideo</Directory>
+    <Directory ParentDir="Documentation">SnapShots</Directory>
+    <Directory ParentDir="Documentation">PkgIssues</Directory>
+    <Directory ParentDir="ProjectDir">[%PackageName%]</Directory>
+    <Directory ParentDir="ProjectDir">[%PackageName%]\ThinApp</Directory>
+    <!--<Directory ParentDir="INSTALLDIR">Data</Directory>-->
+  </Directories>
+  <!--VMware ThinApp Default Settings-->
+  <ThinAppTool>
+    <ThinAppDir Version="PROD">v4.7.3</ThinAppDir>
+    <TA_PackageIniSettings>
+      <TA_PkgIniKeyDef Key="Compression">Fast</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="DirectoryIsolationMode">WriteCopy</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="MSIFileName">Build</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="MSIStreaming">1</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="MSICompressionType">None</TA_PkgIniKeyDef>
+      <!--<TA_PkgIniKeyDef Key="AppID">GenGUID</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="HorizonOrgUrl"></TA_PkgIniKeyDef>-->
+      <TA_PkgIniKeyDef Key="SandboxPath">%THINAPP_SB%</TA_PkgIniKeyDef>
+      <!--<TA_PkgIniKeyDef Key="PermittedGroups">S-1-5-21-1058403427-1181417911-4035045584-513</TA_PkgIniKeyDef>-->
+      <TA_PkgIniKeyDef Key="OptionalAppLinks">.\AppLinks\*.dat</TA_PkgIniKeyDef>
+      <!--<TA_PkgIniKeyDef Key="AccessDeniedMsg">You are currently not authorized to run this application. Please request access by going to http://requestcenter.</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="AppSyncWarningMessage">This application will become  unavailable for use in %remaining_days% day(s) if it cannot contact its update server. Please connect to the MassMutual  network or contact IT Customer Service x44357 for help.</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="AppSyncExpireMessage">This application has been unable to contact its update server for %expire_days% day(s), so it is unavailable for use. Please connect to the MassMutual network or contact IT Customer Service x44357 for help.</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="RequiredAppLinks">.\AppLinks\*.dat;%APPLINK_LOC%\DirPath\*.dat</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="Wow64">1</TA_PkgIniKeyDef>-->
+      <!--Remove all % from the directory name-->
+      <TA_DelMacroDir Dir="Cookies"/>
+      <TA_DelMacroDir Dir="History"/>
+      <TA_DelMacroDir Dir="Internet Cache"/>
+    </TA_PackageIniSettings>
+  </ThinAppTool>
+  <XMLEditor>
+    <CmdNewLineStrings>
+      <InstCmdNewLine Name="MSI-Repack" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\[PackageName].msi" /l*v "[LogFile]" /qb!</InstCmdNewLine>
+      <InstCmdNewLine Name="MSI-Vendor" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\{{MSI-Name HERE}}.msi" /l*v "[LogPath]{{LogFileName}}.log" /qb!</InstCmdNewLine>
+      <InstCmdNewLine Name="MSI-Custom" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\{{MSI-Name HERE}}.msi"</InstCmdNewLine>
+      <InstCmdNewLine Name="MST-Repack" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\[PackageName].msi" TRANSFORMS="$APPDIR$\[PackageName].mst" /l*v "[LogFile]" /qb!</InstCmdNewLine>
+      <InstCmdNewLine Name="MST-Vendor" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\{{MSI-Name HERE}}.msi" TRANSFORMS="$APPDIR$\{{MST-Name HERE}}.mst" /l*v "[LogPath]{{LogFileName}}.log" /qb!</InstCmdNewLine>
+      <InstCmdNewLine Name="MST-Custom" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\{{MSI-Name HERE}}.msi" TRANSFORMS="$APPDIR$\{{MST-Name HERE}}.mst"</InstCmdNewLine>
+      <InstCmdNewLine Name="EXE-Custom" Exe="$APPDIR${Setup.exe HERE}"></InstCmdNewLine>
+      <UnstCmdNewLine Name="MSI-Repack" Exe="$SYSTEM32$\msiexec.exe">/x "[GUID]" /l*v "[LogFile]" /qb!</UnstCmdNewLine>
+      <UnstCmdNewLine Name="MSI-Vendor" Exe="$SYSTEM32$\msiexec.exe">/x "{{GUID HERE}}" /l*v "[LogPath]{{LogFileName}}.log" /qb!</UnstCmdNewLine>
+      <UnstCmdNewLine Name="MST-Repack" Exe="$SYSTEM32$\msiexec.exe">/x "[GUID]" /l*v "[LogFile]" /qb!</UnstCmdNewLine>
+      <UnstCmdNewLine Name="MST-Vendor" Exe="$SYSTEM32$\msiexec.exe">/x "{{GUID HERE}}" /l*v "[LogPath]{{LogFileName}}.log" /qb!</UnstCmdNewLine>
+      <UnstCmdNewLine Name="EXE-Custom" Exe="$APPDIR${Uninstall.exe HERE}"></UnstCmdNewLine>
+    </CmdNewLineStrings>
+  </XMLEditor>
+  <VendorSourceOpt>
+    <Path>My Computer</Path>
+    <Path>DVD/CD Drive</Path>
+    <Path>[Paste UNC Here]</Path>
+    <Path>VendorMedia Drop-Off</Path>
+    <Path>\\hq\accessplus\applications\RawMedia\VendorMedia Drop-Off</Path>
+    <!--<Path>Projects Share</Path>-->
+    <!--All other entries must be a Drive Mapping or UNC-->
+    <!--<Path>\\ServerName\Share</Path>-->
+  </VendorSourceOpt>
+  <TaskHeaders>
+    <Tool Name="WPS">
+      <Header Owner="ProjectOwner" Name="Setup">Package Setup</Header>
+      <Header Owner="Packager" Name="Creation">Package Creation</Header>
+      <Header Owner="ProjectOwner" Name="Setup">Package Manager Review</Header>
+      <Header Owner="QController" Name="QCT">Quality Review and Testing</Header>
+      <Header Owner="UATController" Name="UAT">Requestor Testing and Approval</Header>
+      <Header Owner="ProjectOwner" Name="Release">Release Management</Header>
+    </Tool>
+  </TaskHeaders>
+  <GTB_Tools>
+    <!--External ThinApp programs-->
+    <Tool Name="VideoCapture" DirName="AutoScreenRecorder" FileName="AutoScreenRecorder.exe"/>
+    <Tool Name="ImageCapture" DirName="ScreenHunter" FileName="ScreenHunter.exe"/>
+  </GTB_Tools>
+  <ControlToolTips>
+    <ToolTips Task="PC_CMIXML">
+      <lblMacroVarHelp>
+        Macro Variables:
+              System32 Directory:  $SYSTEM32$
+              Application Source Directory:  $APPDIR$
+              Project Package Name:  [PackageName]
+              Local System LogPath:  [LogPath]
+              LogPath + PackageName.log:  [LogFile]
+                 Note: All [xx] entries include a trailing backslash. All $xx$ require a trailing backslash.
+                 
+        Manual Variables:
+              Everywhere you see {{xx}} brackets, you will need to replace them with the correct entry.
+      </lblMacroVarHelp>
+    </ToolTips>
+  </ControlToolTips>
+</SystemInformation>

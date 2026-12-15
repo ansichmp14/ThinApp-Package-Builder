@@ -1,0 +1,256 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<SystemInformation>
+  <!--Sets the Packaging name to the maximum length SCCM deployment allows-->
+  <ProjectFileNameLength>43</ProjectFileNameLength>
+  <Documents>
+    <!--<Document FileName="Install-[%AppName%].docx" ParentDir="Documentation">TemplaleName.docx</Document>-->
+  </Documents>
+  <!--Sets parent directory structure for packages-->
+  <PkgDirStructure>
+    <Option ID="1" SubDirID="1">[VendorName]</Option>
+    <Option ID="1" SubDirID="2">[AppName]</Option>
+    <Option ID="1" SubDirID="3">[AppVersion]</Option>
+  </PkgDirStructure>
+  <!--VMware-Host Shared Folders (Workstation) Entries
+		Use this section for VMware Workstation Sharing Options
+		\\VMWARE-HOST\Shared Folders\Packaging is the share name I used here-->
+  <!--<Mode Name="LOCAL">
+    <ServerName>VMWARE-HOST</ServerName>
+    <Shares>
+      <Share Name="GTBTools">Shared Folders\Packaging\_Tools\</Share>
+      <Share Name="Projects">Shared Folders\Packaging\Projects\</Share>
+      <Share Name="VendorMedia">Shared Folders\Packaging\VendorMedia\</Share>
+      <Share Name="QA_Packages">Shared Folders\Packaging\QA_Packages\</Share>
+      <Share Name="QA_Horizon">Shared Folders\Packaging\QA_Horizon\</Share>
+      <Share Name="Prod_Packages">Shared Folders\Packaging\Prod_Packages\</Share>
+      <Share Name="DevProd_Packages">Shared Folders\Packaging\DevProd_Packages\</Share>
+      <Share Name="VendorMediaDropOff">Shared Folders\Packaging\VendorMediaDropOff\</Share>
+    </Shares>
+  </Mode>-->
+  <!--Local Entries-->
+  <Mode Name="LOCAL">
+    <ServerName>LOCALHOST</ServerName>
+    <Shares>
+      <Share Name="GTBTools">Packaging\_Tools\</Share>
+      <Share Name="Projects">Packaging\Projects\</Share>
+      <Share Name="VendorMedia">Packaging\VendorMedia\</Share>
+      <Share Name="QA_Packages">Packaging\QA_Packages\</Share>
+      <Share Name="QA_Horizon">Packaging\QA_Horizon\</Share>
+      <Share Name="Prod_Packages">Packaging\Prod_Packages\</Share>
+      <Share Name="DevProd_Packages">Packaging\DevProd_Packages\</Share>
+      <Share Name="VendorMediaDropOff">Packaging\VendorMediaDropOff\</Share>
+    </Shares>
+  </Mode>
+  <!--Development Entries-->
+    <Mode Name="DEV">
+      <ServerName>VIFileSvrPAn01</ServerName>
+      <Shares>
+        <Share Name="GTBTools">EUC_Tools\</Share>
+        <Share Name="Projects">Packaging\_Dev\Projects\</Share>
+        <Share Name="VendorMedia">Packaging\_Dev\VendorMedia\</Share>
+        <Share Name="QA_Packages">Packaging\_Dev\QA_Packages\</Share>
+        <!--<Share Name="QA_Horizon">Packaging\_Dev\QA_Horizon\</Share>-->
+        <Share Name="Prod_Packages">Packaging\_Dev\Prod_Packages\</Share>
+        <Share Name="DevProd_Packages">Packaging\_Dev\DevProd_Packages\</Share>
+        <Share Name="VendorMediaDropOff">Packaging\_Dev\VendorMediaDropOff\</Share>
+      </Shares>
+    </Mode>
+  <!--Production Entries-->
+  <Mode Name="PROD">
+    <ServerName>VIFileSvrPAn01</ServerName>
+    <!--Local Shares-->
+    <Shares>
+      <Share Name="GTBTools">EUC_Tools\</Share>
+      <Share Name="Projects">Packaging\Projects\</Share>
+      <Share Name="VendorMedia">Packaging\VendorMedia\</Share>
+      <Share Name="QA_Packages">Packaging\QA_Packages\</Share>
+      <Share Name="QA_Horizon">Packaging\QA_Horizon\</Share>
+      <Share Name="Prod_Packages">Packaging\Prod_Packages\</Share>
+      <Share Name="DevProd_Packages">Packaging\DevProd_Packages\</Share>
+      <Share Name="VendorMediaDropOff">Packaging\VendorMediaDrop-Off\</Share>
+    </Shares>
+  </Mode>
+  <!--SubDirectories for Project-->
+  <Directories>
+    <Directory ParentDir="WorkSpace">_Archive</Directory>
+    <Directory ParentDir="WorkSpace">Source</Directory>
+    <Directory ParentDir="WorkSpace">Capture</Directory>
+    <Directory ParentDir="WorkSpace">Logs</Directory>
+    <Directory ParentDir="WorkSpace">Scripts</Directory>
+    <Directory ParentDir="Documentation">InstallVideo</Directory>
+    <Directory ParentDir="Documentation">SnapShots</Directory>
+    <Directory ParentDir="Documentation">PkgIssues</Directory>
+    <Directory ParentDir="ProjectDir">[%PackageName%]</Directory>
+    <Directory ParentDir="ProjectDir">[%PackageName%]\ThinApp</Directory>
+    <!--<Directory ParentDir="INSTALLDIR">Data</Directory>-->
+  </Directories>
+  <!--VMware ThinApp Default Settings-->
+  <ThinAppTool>
+    <ThinAppDir Version="PROD">v4.7.3</ThinAppDir>
+    <TA_PackageIniSettings>
+      <!--[[[[[[[[[[[[[[[[[[[[[[[ INI Global Compression Section ]]]]]]]]]]]]]]]]]]]]]]]]-->
+      <TA_PkgIniKeyDef Key="Compression">Fast</TA_PkgIniKeyDef>
+      <!--[[[[[[[[[[[[[[[[[[[[[[[ INI Global Isolation Section ]]]]]]]]]]]]]]]]]]]]]]]]-->
+      <TA_PkgIniKeyDef Key="DirectoryIsolationMode">WriteCopy</TA_PkgIniKeyDef>
+      <!--[[[[[[[[[[[[[[[[[[[[[[[ INI BuildOptions Section ]]]]]]]]]]]]]]]]]]]]]]]]-->
+      <!--_________________________ INI MSI Parameters __________________________-->
+      <TA_PkgIniKeyDef Key="MSIFileName">Build</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="MSIStreaming">1</TA_PkgIniKeyDef>
+      <TA_PkgIniKeyDef Key="MSICompressionType">Fast</TA_PkgIniKeyDef>
+      <!--<TA_PkgIniKeyDef Key="MSIArpProductIcon">[%ProgramFilesDir%]\Notepad++\notepad++.exe</TA_PkgIniKeyDef>-->
+      <!--<TA_PkgIniKeyDef Key="MSIIs64Bit">0</TA_PkgIniKeyDef>-->
+
+      <!--_________________________ INI AppSync Parameters __________________________-->
+      <!--<TA_PkgIniKeyDef Key="AppSyncWarningMessage">This application will become  unavailable for use in %remaining_days% day(s) if it cannot contact its update server. Please connect to the MassMutual  network or contact IT Customer Service x44357 for help.</TA_PkgIniKeyDef>-->
+      <!--<TA_PkgIniKeyDef Key="AppSyncExpireMessage">This application has been unable to contact its update server for %expire_days% day(s), so it is unavailable for use. Please connect to the MassMutual network or contact IT Customer Service x44357 for help.</TA_PkgIniKeyDef>-->
+
+      <!--_________________________ INI Setup Capture Parameters __________________________-->
+      <!--<TA_PkgIniKeyDef Key="AccessDeniedMsg">You are currently not authorized to run this application. Please request access by going to http://requestcenter.</TA_PkgIniKeyDef>-->
+      <TA_PkgIniKeyDef Key="OutDir">bin</TA_PkgIniKeyDef>
+      <!--_________________________ INI General Purpuse Parameters __________________________-->
+      <!--;PermittedGroups=Administrators;Remote Desktop Users [Default]-->
+      <!--<TA_PkgIniKeyDef Key="PermittedGroups">S-1-5-21-1058403427-1181417911-4035045584-513</TA_PkgIniKeyDef>-->
+      <!--;PermittedComputers=DomainName1\GroupName1;DomainName1\GroupName2 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="PermittedComputers"></TA_PkgIniKeyDef>-->
+      <!--;PermittedComputersOfflineAccess=0 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="PermittedComputersOfflineAccess">0</TA_PkgIniKeyDef>-->
+      
+      <!--;RemoveSandboxOnExit=1 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="RemoveSandboxOnExit">1</TA_PkgIniKeyDef>-->
+      <!--;RemoveSandboxOnStart=1 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="RemoveSandboxOnStart">1</TA_PkgIniKeyDef>-->
+      <!--;SandboxNetworkDrives=1 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="SandboxNetworkDrives">1</TA_PkgIniKeyDef>-->
+      <!--;SandboxRemovableDisk=1 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="SandboxRemovableDisk">1</TA_PkgIniKeyDef>-->
+      <!--; Enable this option to set Sandbox path at build time, If environment variable does not exist, snabox will be placed with ThinApp with the name set below-->
+      <!--<TA_PkgIniKeyDef Key="SandboxPath">[%THINAPP_SB%]</TA_PkgIniKeyDef>-->
+      
+      <!--;VirtualizeExternalOutOfProcessCOM=0 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="VirtualizeExternalOutOfProcessCOM">0</TA_PkgIniKeyDef>-->
+      <!--;ChildProcessEnvironmentExceptions=WINWORD.EXE;EXCEL.EXE;POWERPNT.EXE;OUTLOOK.EXE;MOC.EXE [Default]-->
+      <!--<TA_PkgIniKeyDef Key="ChildProcessEnvironmentExceptions"></TA_PkgIniKeyDef>-->
+      <!--;ChildProcessEnvironmentDefault=External [Default]-->
+      <!--<TA_PkgIniKeyDef Key="ChildProcessEnvironmentDefault">External</TA_PkgIniKeyDef>-->
+
+      <!--;OptionalAppLinks=plugins\*.exe [Default]-->
+      <TA_PkgIniKeyDef Key="OptionalAppLinks">.\AppLinks\*.dat</TA_PkgIniKeyDef>
+      <!--;RequiredAppLinks=\\server\share\*.exe;c:\abs\path\file.exe [Example]-->
+      <!--<TA_PkgIniKeyDef Key="RequiredAppLinks">.\AppLinks\*.dat;[%APPLINK_LOC%]\DirPath\*.dat</TA_PkgIniKeyDef>-->
+
+      <!--Use ; to seperate virtual drive configurations as shown below
+          ;VirtualDrives=Drive=c, Serial=92fb0691, Type=FIXED; Drive=d, Serial=92fb0691, Type=CDROM [Example]-->
+      <!--<TA_PkgIniKeyDef Key="VirtualDrives">Drive=c, Serial=92fb0691, Type=FIXED</TA_PkgIniKeyDef>-->
+      <!--<TA_PkgIniKeyDef Key="VirtualComputerName"></TA_PkgIniKeyDef>-->
+      <!--;VirtualComputerName=DESKTOP-8LSCFRP [Example]-->
+      <!--<TA_PkgIniKeyDef Key="VirtualComputerName"></TA_PkgIniKeyDef>-->
+
+      <!--Country Language Identifier-->
+      <!--LocaleIdentifier=1033 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="LocaleIdentifier">1033</TA_PkgIniKeyDef>-->
+      
+      <!--Keyboard Counrty Setting-->
+      <!--LocaleName=en-US [Default]-->
+      <!--<TA_PkgIniKeyDef Key="LocaleName">en-US</TA_PkgIniKeyDef>-->
+
+      <!--; If you have problems running a 32 bit application under 64 bit Windows, try enabling this line before building the project-->
+      <!--;Wow64=0 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="Wow64">0</TA_PkgIniKeyDef>-->
+
+      <!--; If you have problems running a mixed 32/64 bit application under 64 bit Windows, try enabling this line before building the project-->
+      <!--AltArchitectureShortcut=0 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="AltArchitectureShortcut">0</TA_PkgIniKeyDef>-->
+
+      <!--; Enable this option to load .Net binaries from the system instead of the package on Windows 7 or above-->
+      <!--;LoadDotNetFromSystem=Win7 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="LoadDotNetFromSystem">Win7</TA_PkgIniKeyDef>-->
+
+      <!--QualityReportingEnabled=0 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="QualityReportingEnabled">0</TA_PkgIniKeyDef>-->
+
+      <!--; Enable this option to ignore DDE messages from external processes-->
+      <!--;IgnoreDDEMessages=1 [Default]-->
+      <!--<TA_PkgIniKeyDef Key="IgnoreDDEMessages">1</TA_PkgIniKeyDef>-->
+
+      <!--_________________________ INI Horizon Workspace Parameters __________________________-->
+      <!--<TA_PkgIniKeyDef Key="AppID">GenGUID</TA_PkgIniKeyDef>-->
+      <!--<TA_PkgIniKeyDef Key="HorizonOrgUrl"></TA_PkgIniKeyDef>-->
+    </TA_PackageIniSettings>
+    <ThinAppCustomization>
+      <!--_________________________ Delete Macro Directory Section ________________________-->
+      <!--Remove all % from the directory name, app will add % to the names during process-->
+      <TA_DelMacroDir Dir="Cookies"/>
+      <TA_DelMacroDir Dir="History"/>
+      <TA_DelMacroDir Dir="Internet Cache"/>
+    </ThinAppCustomization>
+  </ThinAppTool>
+  <XMLEditor>
+    <CmdNewLineStrings>
+      <InstCmdNewLine Name="MSI-Repack" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\[PackageName].msi" /l*v "[LogFile]" /qb!</InstCmdNewLine>
+      <InstCmdNewLine Name="MSI-Vendor" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\{{MSI-Name HERE}}.msi" /l*v "[LogPath]{{LogFileName}}.log" /qb!</InstCmdNewLine>
+      <InstCmdNewLine Name="MSI-Custom" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\{{MSI-Name HERE}}.msi"</InstCmdNewLine>
+      <InstCmdNewLine Name="MST-Repack" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\[PackageName].msi" TRANSFORMS="$APPDIR$\[PackageName].mst" /l*v "[LogFile]" /qb!</InstCmdNewLine>
+      <InstCmdNewLine Name="MST-Vendor" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\{{MSI-Name HERE}}.msi" TRANSFORMS="$APPDIR$\{{MST-Name HERE}}.mst" /l*v "[LogPath]{{LogFileName}}.log" /qb!</InstCmdNewLine>
+      <InstCmdNewLine Name="MST-Custom" Exe="$SYSTEM32$\msiexec.exe">/i "$APPDIR$\Data\{{MSI-Name HERE}}.msi" TRANSFORMS="$APPDIR$\{{MST-Name HERE}}.mst"</InstCmdNewLine>
+      <InstCmdNewLine Name="EXE-Custom" Exe="$APPDIR${Setup.exe HERE}"></InstCmdNewLine>
+      <UnstCmdNewLine Name="MSI-Repack" Exe="$SYSTEM32$\msiexec.exe">/x "[GUID]" /l*v "[LogFile]" /qb!</UnstCmdNewLine>
+      <UnstCmdNewLine Name="MSI-Vendor" Exe="$SYSTEM32$\msiexec.exe">/x "{{GUID HERE}}" /l*v "[LogPath]{{LogFileName}}.log" /qb!</UnstCmdNewLine>
+      <UnstCmdNewLine Name="MST-Repack" Exe="$SYSTEM32$\msiexec.exe">/x "[GUID]" /l*v "[LogFile]" /qb!</UnstCmdNewLine>
+      <UnstCmdNewLine Name="MST-Vendor" Exe="$SYSTEM32$\msiexec.exe">/x "{{GUID HERE}}" /l*v "[LogPath]{{LogFileName}}.log" /qb!</UnstCmdNewLine>
+      <UnstCmdNewLine Name="EXE-Custom" Exe="$APPDIR${Uninstall.exe HERE}"></UnstCmdNewLine>
+    </CmdNewLineStrings>
+  </XMLEditor>
+  <VendorSourceOpt>
+    <Path>My Computer</Path>
+    <Path>DVD/CD Drive</Path>
+    <Path>[Paste UNC Here]</Path>
+    <Path>VendorMedia Drop-Off</Path>
+    <Path>\\hq\accessplus\applications\RawMedia\VendorMedia Drop-Off</Path>
+    <!--<Path>Projects Share</Path>-->
+    <!--All other entries must be a Drive Mapping or UNC-->
+    <!--<Path>\\ServerName\Share</Path>-->
+  </VendorSourceOpt>
+  <GTB_Tools>
+    <!--External ThinApp Streamed Tools-->
+    <!--There is eight programable buttons that you can populate with any tools you want to be able to use from this tool.
+          I have populated values for the first three buttons, they can be changed, for applications I use the most during ThinApp process.
+          @param
+          -BtnId = The intiger '[i]' of the packaging tool button.
+          -BtnName = The name you want viewed on the button, roughly around 20 char max. '[i]space' is default prefix to the button name.
+          -ProcName = Give the process name found in 'TaskManager Processes' tab.
+          -ProcExec = File Excutable, example: greenshot.exe
+          -CmdArgs = Any commdline arguments you want applied to the process at run-time.
+          -WaitforExit = Defualt[True], if you don't want to wait for the application to exit process, set to false.
+          -InnerText = This is the excutable path and uses GtbMacro '[GTBTools]' that points to the 'GTBTools Share Path' location in
+                        Shares Element as above.
+                        You can change this to a full UNC path or use a 'EnvMacro $THINAPP_INSTALL$', EnvMaco explaind in above
+                        comments, if you are not going to stream these apps from GTBTools Share.
+    -->
+    <Tool BtnId ="1" BtnName="Process Monitor" ProcName="procmon" ProcExec="Procmon.exe" CmdArgs="" WaitforExit="true">
+      [$GTBTools$]StreamApps\ProcessMonitor\</Tool>
+    <Tool BtnId ="2" BtnName="Process Explorer" ProcName="procexp" ProcExec="procexp.exe" CmdArgs="" WaitforExit="true">
+      [%GTBTools%]StreamApps\ProcessExplorer\</Tool>
+    <!--<Tool BtnId ="3" BtnName="" ProcName="" ProcExec="" CmdArgs="" WaitforExit="true"></Tool>-->
+    <!--<Tool BtnId ="4" BtnName="" ProcName="" ProcExec="" CmdArgs="" WaitforExit="true"></Tool>-->
+    <!--<Tool BtnId ="5" BtnName="" ProcName="" ProcExec="" CmdArgs="" WaitforExit="true"></Tool>-->
+    <!--<Tool BtnId ="6" BtnName="" ProcName="" ProcExec="" CmdArgs="" WaitforExit="true"></Tool>-->
+    <!--<Tool BtnId ="7" BtnName="" ProcName="" ProcExec="" CmdArgs="" WaitforExit="true"></Tool>-->
+    <!--<Tool BtnId ="8" BtnName="" ProcName="" ProcExec="" CmdArgs="" WaitforExit="true"></Tool>-->
+  </GTB_Tools>
+  <ControlToolTips>
+    <ToolTips Task="GTB_MACRO">
+      <lblMacroVarHelp>
+        Macro Variables:
+        System32 Directory:  [%SYSTEM32%]
+        Application Source Directory:  [%APPDIR%]
+        Project Package Name:  [$PackageName$]
+        Local System LogPath:  [$LogPath$]
+        LogPath + PackageName.log:  [$LogFile$]
+        Note: All [xx] entries include a trailing backslash.
+
+        Manual Variables:
+        Everywhere you see {{xx}} brackets, you will need to replace them with one of the entries above.
+      </lblMacroVarHelp>
+    </ToolTips>
+  </ControlToolTips>
+</SystemInformation>

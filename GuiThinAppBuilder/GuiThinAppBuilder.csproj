@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{435F8C03-2505-4FB5-ABDE-65BEA3C4AB7F}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GuiThinAppBuilder</RootNamespace>
+    <AssemblyName>GuiThinAppBuilder</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>LogoColorNoText2.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>false</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic.PowerPacks, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>lib\Microsoft.VisualBasic.PowerPacks.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="clsConfigINI.cs" />
+    <Compile Include="clsFileSystem.cs" />
+    <Compile Include="frmCmdLineExec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCmdLineExec.Designer.cs">
+      <DependentUpon>frmCmdLineExec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMain.Designer.cs">
+      <DependentUpon>frmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmPS_CVM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPS_CVM.Designer.cs">
+      <DependentUpon>frmPS_CVM.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmTA_BuildPkg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTA_BuildPkg.Designer.cs">
+      <DependentUpon>frmTA_BuildPkg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmTA_CreateModifiedIni.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTA_CreateModifiedIni.Designer.cs">
+      <DependentUpon>frmTA_CreateModifiedIni.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmTA_Main.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTA_Main.Designer.cs">
+      <DependentUpon>frmTA_Main.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmTA_POSS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTA_POSS.Designer.cs">
+      <DependentUpon>frmTA_POSS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmTA_PRSS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmTA_PRSS.Designer.cs">
+      <DependentUpon>frmTA_PRSS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="NativeMethods.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="frmCmdLineExec.resx">
+      <DependentUpon>frmCmdLineExec.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMain.resx">
+      <DependentUpon>frmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmPS_CVM.resx">
+      <DependentUpon>frmPS_CVM.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTA_BuildPkg.resx">
+      <DependentUpon>frmTA_BuildPkg.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTA_CreateModifiedIni.resx">
+      <DependentUpon>frmTA_CreateModifiedIni.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTA_Main.resx">
+      <DependentUpon>frmTA_Main.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTA_POSS.resx">
+      <DependentUpon>frmTA_POSS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTA_PRSS.resx">
+      <DependentUpon>frmTA_PRSS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\app.manifest">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="gtbConfig.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="LogoColorNoText2.ico" />
+    <Content Include="Window Enter.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="IWshRuntimeLibrary">
+      <Guid>{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
